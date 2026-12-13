@@ -10,10 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/prairie-server/prairie-plugin-metadata-sportarr/metadata"
 	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	publicmanifest "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/manifest"
 	"google.golang.org/protobuf/types/known/structpb"
+
+	"github.com/prairie-server/prairie-plugin-metadata-sportarr/metadata"
 )
 
 // Sportarr is a specialist provider: sports leagues rendered as TV shows. It
