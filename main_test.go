@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/prairie-server/prairie-plugin-metadata-sportarr/metadata"
 	pluginv1 "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginproto/prairie/plugin/v1"
 	publicmanifest "github.com/prairie-server/prairie-plugin-sdk/pkg/pluginsdk/manifest"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -430,5 +431,19 @@ func TestSportarrCanonicalPathInvalidRelativePath(t *testing.T) {
 	got := sportarrCanonicalPath("https://sportarr.net", "//evil.com/x.jpg")
 	if want := "//evil.com/x.jpg"; got != want {
 		t.Fatalf("scheme-relative passthrough = %q, want %q", got, want)
+	}
+}
+
+// Sportarr's season and episode numbers are synthetic ("S2026E296"), so its
+// series ask the host to label episodes by air date instead.
+func TestSeriesItemAsksForAirDateEpisodeLabels(t *testing.T) {
+	item, err := metadataItemFromResult(&metadata.MetadataResult{
+		HasMetadata: true, Title: "NBA", ProviderIDs: map[string]string{"sportarr": "lg-000030"},
+	}, "series", defaultBaseURL)
+	if err != nil {
+		t.Fatalf("metadataItemFromResult: %v", err)
+	}
+	if got := item.GetMetadata().AsMap()["episode_labels"]; got != "air_date" {
+		t.Fatalf("metadata.episode_labels = %v, want air_date", got)
 	}
 }
